@@ -11,6 +11,8 @@ import { describe, expect, it } from 'vitest';
 import { checkNlCase, parseNlCase } from '../src/nl-case.js';
 import { buildDouyinPublish } from '../src/templates/douyin-publish.js';
 import { buildXhsPublish } from '../src/templates/xhs-publish.js';
+import { buildDingtalkButtonBundle } from '../src/dingtalk-button.js';
+import type { DingtalkButtonConfig } from '../src/dingtalk-button.js';
 import type { AutomaWorkflowJson } from '../src/types.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -26,6 +28,9 @@ const baseOpts = {
 const generators: Record<string, () => AutomaWorkflowJson> = {
   'xhs-publish': () => buildXhsPublish(baseOpts),
   'douyin-publish': () => buildDouyinPublish(baseOpts),
+  'dingtalk-button-wakeup': () => buildDingtalkButtonBundle(JSON.parse(
+    readFileSync(join(here, 'fixtures', 'dingtalk-button.config.json'), 'utf8')
+  ) as DingtalkButtonConfig).readonlyWakeup,
 };
 
 const caseFiles = readdirSync(casesDir).filter((f) => f.endsWith('.md'));

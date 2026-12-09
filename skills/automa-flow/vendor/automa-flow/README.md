@@ -25,7 +25,8 @@ Automa 浏览器自动化工作流的**离线生成器**：把「在 Automa 编�
 | `src/templating.ts` | mustache `{{ns@key}}` 语法解析 |
 | `src/nl-case.ts` | NL 验收用例解析与断言（frontmatter 断言 + 正文自然语言） |
 | `src/templates/` | 场景模板（`xhs-publish` / `douyin-publish`） |
-| `src/cli/` | CLI：list-blocks / inspect-block / generate / import / merge / validate / doctor / check-nl-case |
+| `src/dingtalk-button.ts` | AI 表按钮与浏览器本行入口离线接线包、严格范围及只读 proof |
+| `src/cli/` | CLI：list-blocks / inspect-block / generate / dingtalk-button-bundle / import / merge / validate / doctor / check-nl-case |
 | `skills/automa-flow/` | agent 契约：自然语言 → JSON、录制辅助定位、交付验证 |
 | `test/nl-cases/` | NL 验收用例（YAML/JSON frontmatter = 断言，正文 = 自然语言） |
 
@@ -58,6 +59,11 @@ node bin/automa-flow.mjs generate xhs-publish \
 node bin/automa-flow.mjs generate douyin-publish \
   --config ./douyin.config.json \
   -o ~/Downloads/douyin-publish.automa.json
+
+# 生成 AI 表本行按钮接线文件及只读唤起证明（示例为合成 ID，不执行远端配置）
+node bin/automa-flow.mjs dingtalk-button-bundle \
+  --config test/fixtures/dingtalk-button.config.json \
+  --out-dir /tmp/automa-button-demo
 
 # 质检任意 .automa.json
 node bin/automa-flow.mjs validate ~/Downloads/xhs-publish.automa.json --production

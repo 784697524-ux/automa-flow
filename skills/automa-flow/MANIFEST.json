@@ -10,18 +10,28 @@
   "entries": [
     {
       "path": "SKILL.md",
-      "size": 10589,
-      "sha256": "6578766ccec7c75806fdb065ce1767319ff4e778f6e03437ba1bcc826fc33341"
+      "size": 11950,
+      "sha256": "b70b91e5ca9da63af92c85c6ea2b3febd19d156048ef15bc4ebb834a55e5b7ac"
     },
     {
       "path": "delivery.md",
-      "size": 9156,
-      "sha256": "7fe28d1d0094b0880de36fdbd9e4d63e1089ca96656e32e8c225e81cad373f30"
+      "size": 9811,
+      "sha256": "48e2b2a548c1521df4cdc087484eb034ab30ead025c95383169d0e4af493c5c1"
+    },
+    {
+      "path": "dingtalk-button-bridge.md",
+      "size": 13921,
+      "sha256": "ff71601676874da23872fa651ab744d5b22e5afac4ed09af859fccfd8b9f5409"
+    },
+    {
+      "path": "examples/dingtalk-native-button.workflow.example.json",
+      "size": 883,
+      "sha256": "486eb2cc68d4fa9ee4eca957ed00781f799a04c7bb4983f4d390701837c74c6e"
     },
     {
       "path": "openapi.md",
-      "size": 7183,
-      "sha256": "39275aff098500994901f91895846f581a8469873632e7e8d6443997296b54bd"
+      "size": 7458,
+      "sha256": "6aecd390a2d4a6399249f7bed554609e0f1f442cde09955761692085185138b7"
     },
     {
       "path": "production-hardening.md",
@@ -35,18 +45,23 @@
     },
     {
       "path": "vendor/automa-flow/README.md",
-      "size": 11249,
-      "sha256": "f9ee77d1b0958ee1467c62a51967dcb531dbb9f93445f3a3be31f5aa636336ec"
+      "size": 11638,
+      "sha256": "6bbb4d1df2ff244ab1e5bdfb600365b437f8b03dc0b13cc61e2de5acdfe454ed"
     },
     {
       "path": "vendor/automa-flow/SKILL-PACKAGE-NOTES.md",
-      "size": 643,
-      "sha256": "71e3a5aae3bcc58ec067570d6ac2c18a607e626785d2b9aa78fc8dea7a248a7f"
+      "size": 962,
+      "sha256": "3c81fd0f63e736368810d982f7650987f36c7df63865c191fcac90da95dc0174"
     },
     {
       "path": "vendor/automa-flow/bin/automa-flow.mjs",
       "size": 853,
       "sha256": "5eab6e2c44084c76793c0078d6b420d0826dd2f7a11306b83a8f0e512df46c0a"
+    },
+    {
+      "path": "vendor/automa-flow/package-lock.json",
+      "size": 53887,
+      "sha256": "02fa87d76541e3301fd9c6106e33bb429baeb55f553191495a0bc985bfca21ba"
     },
     {
       "path": "vendor/automa-flow/package.json",
@@ -80,8 +95,13 @@
     },
     {
       "path": "vendor/automa-flow/src/cli/index.ts",
-      "size": 19299,
-      "sha256": "6189e97199208ed6709ab2a9d6601f01bc2d6f898b2b2b682f0c0433fd0a622a"
+      "size": 21511,
+      "sha256": "e9aa9b791b649b88f235673a22f69bdac3f39f44211c63968be670d6a6ddb13a"
+    },
+    {
+      "path": "vendor/automa-flow/src/dingtalk-button.ts",
+      "size": 12378,
+      "sha256": "9a36e3d597377998c9b78eed53b652bb98692042a81e286354faabc33e13b612"
     },
     {
       "path": "vendor/automa-flow/src/doctor.ts",
@@ -100,8 +120,8 @@
     },
     {
       "path": "vendor/automa-flow/src/index.ts",
-      "size": 874,
-      "sha256": "828e6bc985cdae2d73938e807ba55226818450f5690298140b9632fdcdaf8abc"
+      "size": 1001,
+      "sha256": "d2bc691840cc35d0c22cd42e140c6ec6faf9f2f4939f2abb550499bc852678dd"
     },
     {
       "path": "vendor/automa-flow/src/lint/lint.ts",
@@ -154,24 +174,39 @@
       "sha256": "25c50d1f83d8d803d303039a8f159d5c2eed3b4447e55798dd28ea97cadaceba"
     },
     {
+      "path": "vendor/automa-flow/test/dingtalk-button.test.ts",
+      "size": 10776,
+      "sha256": "bdeb8598c31507fa717b8454063a01af2d1a3146f6bcc72431ad1f4bde40f249"
+    },
+    {
       "path": "vendor/automa-flow/test/douyin.test.ts",
       "size": 6623,
       "sha256": "64231a0195ac27f89da397f5b0f4d26e7183862f0ed35f3777154b56b56e1bd3"
     },
     {
+      "path": "vendor/automa-flow/test/fixtures/dingtalk-button.config.json",
+      "size": 414,
+      "sha256": "f34a7ba86928b2e656d96eda88c2fcb58b5ac78705e9b8ba0fbc805f6ab632dc"
+    },
+    {
       "path": "vendor/automa-flow/test/fixtures/xhs-publish.sample.json",
-      "size": 11858,
-      "sha256": "2c55079ab2ff3bc25d99db34cc8d16c94f892653aa284a0fc30f3b2be965da61"
+      "size": 11850,
+      "sha256": "7a77698e8dcdea1244bcafeb374366157b1415a411de7250a0f620061f854232"
     },
     {
       "path": "vendor/automa-flow/test/lint.test.ts",
       "size": 19113,
-      "sha256": "5fee5c6574a65c09dcd078c9ec140683736b7a03731fc5b65b0eecb69128eaf1"
+      "sha256": "e9ec644a01e17ac91a1911e676cac0105159a05214eda90a05758d405695b471"
     },
     {
       "path": "vendor/automa-flow/test/nl-cases.test.ts",
-      "size": 2368,
-      "sha256": "9ae366563990399b4e4eca23954c5bd12cd065cec17dff7741a7cb2617c2492b"
+      "size": 2707,
+      "sha256": "a05f747d08947b2e032d4b20bfa43e290dde8b1c0337a83eaaa6f4787a7d0774"
+    },
+    {
+      "path": "vendor/automa-flow/test/nl-cases/dingtalk-button-wakeup.md",
+      "size": 932,
+      "sha256": "9376d9522b4838920f861feb74aa236040a93985351f004a28f972b092dde7c7"
     },
     {
       "path": "vendor/automa-flow/test/nl-cases/douyin-publish.md",

@@ -29,3 +29,8 @@ export {
   buildDouyinPublish,
   type DouyinPublishTemplateOptions,
 } from './templates/douyin-publish.js';
+export {
+  buildDingtalkButtonBundle,
+  type DingtalkButtonConfig,
+  type DingtalkButtonBundle,
+} from './dingtalk-button.js';

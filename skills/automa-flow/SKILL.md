@@ -1,6 +1,6 @@
 ---
 name: automa-flow
-description: 从自然语言、AI 表格变量、模板和 Automa 录制选择器证据生成并校验 Automa 浏览器自动化工作流 JSON。用于用户要求搭建 Automa 工作流、生成 .automa.json、把 AI 表格数据作为工作流变量、校验 Automa JSON，或用 Automa 录制辅助定位页面元素时。
+description: 生成、修改和校验 Automa 浏览器工作流，并用钉钉 CLI 配置 AI 表自动化、表内按钮入口和同一行结果回填。适用于 .automa.json 开发、AI 表点击按钮触发本机 Automa、原生云端按钮流程配置及录制选择器接入。
 ---
 
 # automa-flow
@@ -10,6 +10,17 @@ description: 从自然语言、AI 表格变量、模板和 Automa 录制选择�
 把这个 skill 当作 `packages/automa-flow` 的自然语言入口。包本身是确定性后端：负责读取 Automa 块注册表、构建合法 drawflow JSON，并执行 lint 与自然语言验收用例。Agent 负责把用户描述翻译成模板参数或 `WorkflowBuilder` 代码，再交给 CLI 生成和校验 `.automa.json`。
 
 不要凭记忆编造 block label、连线 handle、页面 selector 或 Automa 运行时行为。
+
+## 钉钉 AI 表自动化与按钮入口
+
+用户要求“去 AI 表配置自动化”“点击表内按钮启动 Automa”“新增行自动带入口”“运行后回填本行”时，先读 [dingtalk-button-bridge.md](dingtalk-button-bridge.md)。按执行位置区分：
+
+- 钉钉原生 `WhenButtonClicked`：在云端执行受支持节点，可写回触发行。
+- AI 表 `open_link` 按钮：打开带本行定位的业务页，由同一浏览器 Profile 内已启用的 Automa `visit-web` 监听接手。新行云自动化只负责填写入口，不负责启动本机浏览器。
+
+真实 AI 表的查字段、配置云流程、启用及读回使用 `dws` CLI。若当前环境可用 `dingtalk-aitable` 技能，按其当前 Runtime 契约执行；缺少 CLI 或字段能力时说明具体缺口，不凭旧示例假装配置成功。用户只要求升级技能或生成定义时，完成本地文件，不顺带修改真实表或启动业务。
+
+包内 `dingtalk-button-bundle` 命令可生成入口 DSL、已有按钮绑定建议、本行范围校验和只读唤起测试。它只生成文件，不能代替远端配置、浏览器导入或业务执行验证。具体配置项及实施步骤见上述参考。
 
 ## 快速流程
 
@@ -75,7 +86,7 @@ node bin/automa-flow.mjs check-nl-case test/nl-cases/<case>.md <output.automa.js
 
 AI 表格驱动的工作流，用 Automa 变量作为边界：
 
-- 生成前必须让用户给出或确认：`baseId`、`sheetId/tableId`、`operatorId`、表结构、状态字段取值，以及“表字段 → Automa 变量 → 页面元素”的映射。
+- 实际接入读写业务前，确认 `baseId`、`sheetId/tableId`、表结构、状态取值和“表字段 → Automa 变量 → 页面元素”映射；需要 OpenAPI 时再确认运行身份和 `operatorId`。先复用已知上下文并查询缺失项，不要求用户重复提供。只生成本行入口或只读唤起证明时，不索要应用凭据或 `operatorId`。
 - `operatorId` 可以由用户给出，也可以让用户在 Automa Credentials 中配置 `dingtalkOperatorId`；默认不要写死个人 unionId。
 - 内置模板的默认字段名只用于快速样例。真实表头不一致时必须在配置 JSON 写 `fieldMap`，并确认每个页面语义变量都由字段映射声明，例如标题变量、正文变量、素材变量。
 - HTTP block 调钉钉 OpenAPI，并把响应赋值到 `tokenResp`、`listResp` 等变量。

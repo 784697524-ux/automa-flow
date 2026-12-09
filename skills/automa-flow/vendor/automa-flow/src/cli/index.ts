@@ -12,7 +12,8 @@
  * 设计取向：agent 用自然语言搭建时可直接消费包 API（WorkflowBuilder），
  * CLI 承担「模板生成 + 录制片段处理 + 生成期质检」职责。
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { Command } from 'commander';
 import { getBlock, getRegistry } from '../registry.js';
 import { lintWorkflow } from '../lint/lint.js';
@@ -30,6 +31,8 @@ import type { RecordedParametrizeOptions } from '../recording.js';
 import { inspectRuntimePrerequisites } from '../doctor.js';
 import type { RuntimeDoctorReport } from '../doctor.js';
 import type { AutomaWorkflowJson } from '../types.js';
+import { buildDingtalkButtonBundle } from '../dingtalk-button.js';
+import type { DingtalkButtonConfig } from '../dingtalk-button.js';
 
 // 管道下游提前关闭（如 `| head`）时安静退出，避免 EPIPE 崩溃
 process.stdout.on('error', (err: NodeJS.ErrnoException) => {
@@ -71,6 +74,38 @@ program
   .description('查看单个块的端口定义与默认 data')
   .action((label: string) => {
     console.log(JSON.stringify(getBlock(label), null, 2));
+  });
+
+program
+  .command('dingtalk-button-bundle')
+  .description('离线生成钉钉原行浏览器入口、新行辅助列 DSL 和只读唤起验证')
+  .requiredOption('--config <file>', '现场配置 JSON 文件')
+  .requiredOption('--out-dir <dir>', '本地输出目录，生成文件不得已存在')
+  .action((opts: { config: string; outDir: string }) => {
+    const config = JSON.parse(readFileSync(opts.config, 'utf8')) as DingtalkButtonConfig;
+    const bundle = buildDingtalkButtonBundle(config);
+    const issues = lintWorkflow(bundle.readonlyWakeup);
+    reportIssues(issues);
+    if (issues.some((item) => item.severity === 'error')) throw new Error('只读验证工作流未通过结构校验');
+    const files: Record<string, unknown> = {
+      'new-row-entry.workflow.json': bundle.newRowEntryWorkflow,
+      'button-field-config.proposal.json': bundle.buttonFieldConfigProposal,
+      'readonly-wakeup.automa.json': bundle.readonlyWakeup,
+      'routing-contract.json': bundle.routingContract,
+    };
+    if (bundle.existingRowEntryPatch) files['existing-row-entry-patch.json'] = bundle.existingRowEntryPatch;
+    const names = [...Object.keys(files), 'row-scope.js'];
+    if (names.some((name) => existsSync(join(opts.outDir, name)))) {
+      throw new Error('输出目录已有生成文件，请选择新的目录');
+    }
+    mkdirSync(opts.outDir, { recursive: true });
+    for (const [name, data] of Object.entries(files)) {
+      writeFileSync(join(opts.outDir, name), `${JSON.stringify(data, null, 2)}\n`, { encoding: 'utf8', flag: 'wx' });
+    }
+    writeFileSync(join(opts.outDir, 'row-scope.js'), bundle.rowScope, { encoding: 'utf8', flag: 'wx' });
+    console.log(`✔ 已离线生成 ${names.length} 个文件至 ${opts.outDir}`);
+    console.log('  按钮配置是待核对提案。启用前读取现场字段配置和服务端 workflow edit-example。');
+    console.log(`  可运行：node --import tsx src/cli/index.ts validate ${join(opts.outDir, 'readonly-wakeup.automa.json')} --production`);
   });
 
 program

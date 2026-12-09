@@ -3,13 +3,27 @@
 </p>
 
 <p align="center">
-  <code>61-block registry</code>&nbsp;&nbsp;·&nbsp;&nbsp;<code>8 CLI commands</code>&nbsp;&nbsp;·&nbsp;&nbsp;<code>2 templates</code>&nbsp;&nbsp;·&nbsp;&nbsp;<code>97 tests passing</code>
+  <code>61-block registry</code>&nbsp;&nbsp;·&nbsp;&nbsp;<code>8 CLI commands</code>&nbsp;&nbsp;·&nbsp;&nbsp;<code>2 templates</code>&nbsp;&nbsp;·&nbsp;&nbsp;<code>139 tests passing</code>
+</p>
+
+<p align="center">
+  <a href="https://github.com/784697524-ux/automa-flow/actions"><img src="https://img.shields.io/github/actions/workflow/status/784697524-ux/automa-flow/ci.yml?label=CI&logo=github" alt="CI status"></a>
+  <a href="https://github.com/784697524-ux/automa-flow/releases"><img src="https://img.shields.io/github/v/release/784697524-ux/automa-flow?display_name=tag&logo=github" alt="Latest release"></a>
+  <a href="./skills/automa-flow/SKILL.md"><img src="https://img.shields.io/badge/Codex%20Skill-automa--flow-5B5BD6" alt="Codex Skill"></a>
 </p>
 
 `automa-flow` 把 Automa 编辑器里的手工拖拽，变成 agent、代码或 CLI 可重复生成并校验的 `.automa.json`。Agent 负责理解自然语言，CLI 负责用固定的块注册表、图连接规则和生产门禁输出确定性结果。
 
 > [!IMPORTANT]
 > 这是独立的 Agent Skill 与 CLI 快照，不是 Automa 浏览器扩展，也不代表 Automa、钉钉或内容平台的官方集成。生成与离线校验不等于真实浏览器执行成功。
+
+<table>
+<tr>
+<td width="33%"><strong>确定性生成</strong><br>固定注册表、模板和连接规则，生成可审计的 <code>.automa.json</code>。</td>
+<td width="33%"><strong>生产门禁</strong><br><code>validate</code>、<code>doctor</code> 与自然语言用例共同检查结构、权限和敏感值。</td>
+<td width="33%"><strong>真实接入边界</strong><br>AI 表按钮、附件、Credentials 和 Storage 依赖都显式记录，避免隐式猜测。</td>
+</tr>
+</table>
 
 ## 为什么值得用
 
@@ -101,6 +115,7 @@ pnpm install --frozen-lockfile
 ## 文档地图
 
 - [`SKILL.md`](./skills/automa-flow/SKILL.md) — Agent 入口、生成流程与硬规则
+- [`dingtalk-button-bridge.md`](./skills/automa-flow/dingtalk-button-bridge.md) — 钉钉 AI 表按钮与本机 Automa 接线
 - [`recording.md`](./skills/automa-flow/recording.md) — 用 Automa 录制获取 selector 证据
 - [`openapi.md`](./skills/automa-flow/openapi.md) — 钉钉 AI 表 OpenAPI 边界与凭据策略
 - [`production-hardening.md`](./skills/automa-flow/production-hardening.md) — 认证、分页、附件、发布和回写门禁
@@ -132,7 +147,7 @@ pnpm typecheck
 pnpm test
 ```
 
-当前仓库包含 8 个 Vitest 测试文件和 2 个自然语言验收用例；当前副本已通过 `97/97` 项测试与 TypeScript 检查。发布前还应运行：
+当前仓库包含 9 个 Vitest 测试文件和 3 个自然语言验收用例；当前副本已通过 `139/139` 项测试与 TypeScript 检查。发布前还应运行：
 
 ```bash
 gh skill publish --dry-run .

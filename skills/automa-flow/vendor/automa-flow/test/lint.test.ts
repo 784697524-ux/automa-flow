@@ -314,7 +314,7 @@ describe('lint 负样本', () => {
   });
 
   it.each([
-    'operatorId=00000000',
+    'operatorId=12345678',
     'operatorId={{secrets@dd_user_id}}',
   ])('G13: 数字或 secrets userId 也不得用作 notable operatorId（%s）', (query) => {
     const b = new WorkflowBuilder({ name: 't' });

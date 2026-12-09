@@ -6,7 +6,9 @@
 
 Automa 浏览器扩展运行在浏览器里，不能直接执行本机 `dws` CLI。交付给业务用户的 `.automa.json` 运行期应使用 HTTP block 调 OpenAPI。
 
-`dws` 适合实施期和 agent 侧前置准备：查表结构、拿 fieldId、建表、补字段、做一次性数据导入或排障。用 `dws` 前必须先前台探活 `dws profile list --format json`，再用精确的 `dws aitable table get --base-id ... --table-ids ... --format json` 验证目标 Base/Table；不能只凭 profile 正常就认为资源可用。
+`dws` 适合实施期和 agent 侧前置准备：查表结构、拿 fieldId、配置云自动化、绑定入口、做一次性数据导入或排障。按当前 `dingtalk-aitable` 契约复用已确认的同组织 profile 和真实目标；身份不明时先确认身份，目标不明时先解析目标。用真实 Base/Table 的读取结果验证访问，不因登录正常就认定资源可用。
+
+表内按钮、新行自动生成入口和 `WhenButtonClicked` 云流程配置见 [dingtalk-button-bridge.md](dingtalk-button-bridge.md)。云自动化与本机 Automa 属于不同执行环境；普通链接按钮不直接调用本机 CLI。
 
 ## 当前发布模板的边界
 

@@ -1,0 +1,12 @@
+{
+  "name": "演示表逐行入口",
+  "baseId": "DEMO_BASE_01",
+  "tableId": "DEMO_TABLE_01",
+  "launchUrlFieldId": "DEMO_ENTRY_URL",
+  "buttonFieldId": "DEMO_RUN_BUTTON",
+  "mustHaveFieldId": "DEMO_READY_TITLE",
+  "targetUrl": "https://creator.douyin.com/creator-micro/content/upload?type=post",
+  "marker": "demo-dingtalk-row-v1",
+  "buttonText": "运行本行",
+  "recordIds": ["DEMO_ROW_01", "DEMO_ROW_02"]
+}

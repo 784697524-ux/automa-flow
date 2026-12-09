@@ -1,0 +1,31 @@
+{
+  "version": "workflow-dsl/v1",
+  "name": "按钮本行连通性测试示例",
+  "description": "仅用于离线示例；把演示ID替换为已确认的真实资源后，才可按授权发布。只回填点击行的测试回执，不启动浏览器、不代表业务成功。",
+  "trigger": "start",
+  "steps": {
+    "start": {
+      "type": "WhenButtonClicked",
+      "next": "writeReceipt",
+      "data": {
+        "sheetId": "demoTable001",
+        "buttonFieldId": "demoButton001"
+      }
+    },
+    "writeReceipt": {
+      "type": "UpdateRecord",
+      "next": null,
+      "data": {
+        "sheetId": "demoTable001",
+        "target": {
+          "type": "previous",
+          "step": "start",
+          "rowId": { "ref": "$.start.rowId" }
+        },
+        "values": {
+          "demoReceipt001": "按钮点击已收到（连通性测试）"
+        }
+      }
+    }
+  }
+}

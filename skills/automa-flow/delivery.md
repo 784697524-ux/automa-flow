@@ -181,4 +181,6 @@ dispatchEvent(new CustomEvent('automa:execute-workflow', {
 }));
 ```
 
-URL query 触发也可用，但依赖导入后的 workflow id。AI 表格按钮或本地页面桥接场景优先使用 `publicId`。
+上述方式用于可以执行这段 JavaScript 的受控页面。普通 AI 表 `open_link` 按钮只打开链接，不会自动派发 CustomEvent；此类入口使用已配置的 `visit-web` 和严格本行定位，见 [dingtalk-button-bridge.md](dingtalk-button-bridge.md)。不要为实现链接按钮强行引入陌生中转页面。
+
+交付 AI 表按钮接线时，分别说明本地定义生成、钉钉配置及独立读回、目标 Profile 导入/启用、按钮实际唤起、业务成功和原行结果回读达到哪一步。只读唤起测试不代表业务流程或链接回填已通过。同一入口的旧版 Automa 监听不得与新版同时启用；现有云流程的停用遵循其独立授权和 Runtime 门禁，不因升级本地文件而擅自停用生产流程。
